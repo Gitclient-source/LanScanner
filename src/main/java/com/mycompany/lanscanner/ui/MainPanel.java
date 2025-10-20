@@ -206,7 +206,7 @@ public class MainPanel extends JPanel {
         // расширенный цикл for итерации по массиву
         // for (int q = 0; q < panels.length; q++) {
         for (JPanel panel : panels) {
-            // mainPanel добавляется значение с оператором q
+            // mainPanel добавляется значение с оператором panel
             mainPanel.add(panel);
         }
         // устанавка для контейнера (панели JPanel) менеджером расположения BorderLayout.
@@ -217,7 +217,7 @@ public class MainPanel extends JPanel {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         dlm.clear(); // очистка модели списка
-        dlm.add(0, "192.168.4"); // указание главного опрашиваемого хоста в списке
+        //dlm.add(0, "192.168.4"); // указание главного опрашиваемого хоста в списке
         // опрос хоста через метод try-catch
         try {
             checkHost("192.168.4");
