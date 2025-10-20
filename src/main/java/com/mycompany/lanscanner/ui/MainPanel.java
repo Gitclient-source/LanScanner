@@ -174,7 +174,7 @@ public class MainPanel extends JPanel {
             try {
                 // создание объекта String с приравниваемым значением от subnet и
                 // добавляемым значением переменной i из цикла
-                String host = "192.168.4." + subnet + "." + i;
+                String host = subnet + "." + i;
                 // условие цикла с заданной длительностью проверки доступа к объекту хоста
                 if (InetAddress.getByName(host).isReachable(timeout)) {
                     dlm.add(j, host); // добавление полученного элимента в список
@@ -217,7 +217,7 @@ public class MainPanel extends JPanel {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         dlm.clear(); // очистка модели списка
-        //dlm.add(0, "192.168.4"); // указание главного опрашиваемого хоста в списке
+        dlm.add(0, "192.168.4"); // указание главного опрашиваемого хоста в списке
         // опрос хоста через метод try-catch
         try {
             checkHost("192.168.4");
