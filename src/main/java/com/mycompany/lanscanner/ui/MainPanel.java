@@ -10,8 +10,6 @@ import java.awt.GridLayout;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.DefaultListModel;
 import javax.swing.JPanel;
 
@@ -182,12 +180,9 @@ public class MainPanel extends JPanel {
      */
     // класс проверки хоста, с инициализацией объекта String,
     public void checkHost(String subnet, int start, int end) throws UnknownHostException, IOException {
-        
         // переменные интервалов с задаваемыми значениями от счётчиков
-        //int start = (Integer) jSpinner1.getValue();
-        //int end = (Integer) jSpinner2.getValue();
-        
-        
+        start = (Integer) jSpinner1.getValue();
+        end = (Integer) jSpinner2.getValue();
         int timeout = 100; // переменная таймаута с значением 100 миллисекунд
         int j = 0;
         // принимаемых значений циклом for и форма вывода методом try-catch
@@ -205,42 +200,46 @@ public class MainPanel extends JPanel {
             }
         }
     }
-
+    // класс получатель IP-сети
     public void getNetworkIP() {
         final byte[] ip;
         try {
             ip = InetAddress.getLocalHost().getAddress();
-        } catch (Exception e) {
+        } catch (UnknownHostException e) {
             return;
         }
+        // переменная потока
         int vol = Integer.valueOf(jSpinner3.getValue().toString());
-
+        // формирование кол-ва потоков циклом for 
         for (int i = 1; i <= vol; i++) {
             final int j = i;
-
+            // внутренний класс нового потока
             new Thread(new Runnable() {
                 @Override
                 public void run() {
                     try {
                         ip[3] = (byte) j;
-
+                        // формовка объекта хоста
                         String host = "192.168.4" + "." + j;
-
+                        //
                         InetAddress address = InetAddress.getByAddress(ip);
+                        // объект 
                         String output = address.toString().substring(1);
-                        if (InetAddress.getByName(host).isReachable(5000)) {
+                        // условие цикла с заданной длительностью проверки доступа к объекту хоста
+                        if (InetAddress.getByName(host).isReachable(2000)) {
+                            // вывод сообщения
                             System.out.println(host + " is on the network");
                         } else {
+                            // вывод сообщения
                             System.out.println("Not Reachable: " + host);
                         }
-                    } catch (Exception e) {
-                        e.printStackTrace();
+                    } catch (IOException e) {
+                        //e.printStackTrace();
                     }
                 }
             }).start();
         }
     }
-
     // класс "компьютера" с инициализацией перменной и новой модели списка
     private void createComp(int count, DefaultListModel d) {
         panels = new JPanel[count]; // переменной приравнивается возвращенное значение панели 
@@ -273,10 +272,7 @@ public class MainPanel extends JPanel {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         dlm.clear(); // очистка модели списка
-        
-        // опрос хоста через метод try-catch
-        
-        getNetworkIP();
+        getNetworkIP(); // запуск класса опрос хоста
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
