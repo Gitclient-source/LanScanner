@@ -6,6 +6,7 @@
 package com.mycompany.lanscanner;
 
 import com.mycompany.lanscanner.ui.MainPanel;
+import com.mycompany.lanscanner.ui.StatusBar;
 
 /**
  *
@@ -13,15 +14,19 @@ import com.mycompany.lanscanner.ui.MainPanel;
  */
 public class App extends javax.swing.JFrame {
 
-    MainPanel mainPanel; // класс создания «нового» экрана
+    private MainPanel mainPanel; // класс создания «нового» экрана
+    private StatusBar statusBar;
 
     /**
      * Creates new form App
      */
     public App() {
         initComponents();
-        mainPanel = new MainPanel(); // новый объект класса MainPanel
+        statusBar = new StatusBar();
+        jPanel2.add(statusBar);
+        mainPanel = new MainPanel(statusBar); // новый объект класса MainPanel
         jPanel1.add(mainPanel); // панели добавляется подкласс
+        
     }
 
     /**
@@ -34,6 +39,7 @@ public class App extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenu2 = new javax.swing.JMenu();
@@ -41,6 +47,9 @@ public class App extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setLayout(new java.awt.BorderLayout());
+
+        jPanel2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        jPanel2.setLayout(new java.awt.BorderLayout());
 
         jMenu1.setText("File");
         jMenuBar1.add(jMenu1);
@@ -54,11 +63,15 @@ public class App extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 450, Short.MAX_VALUE)
+            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 279, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 345, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         pack();
@@ -107,5 +120,6 @@ public class App extends javax.swing.JFrame {
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
     // End of variables declaration//GEN-END:variables
 }
