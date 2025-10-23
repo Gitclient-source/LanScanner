@@ -202,7 +202,8 @@ public class MainPanel extends JPanel {
     }
     // класс получатель IP-сети
     public void getNetworkIP() {
-        final byte[] ip;
+        final byte[] ip; // массив байт
+        // объект класса для локального узла методом try-catch
         try {
             ip = InetAddress.getLocalHost().getAddress();
         } catch (UnknownHostException e) {
@@ -212,7 +213,7 @@ public class MainPanel extends JPanel {
         int vol = Integer.valueOf(jSpinner3.getValue().toString());
         // формирование кол-ва потоков циклом for 
         for (int i = 1; i <= vol; i++) {
-            final int j = i;
+            final int j = i; // неизменяемая переменная
             // внутренний класс нового потока
             new Thread(new Runnable() {
                 @Override
@@ -221,10 +222,11 @@ public class MainPanel extends JPanel {
                         ip[3] = (byte) j;
                         // формовка объекта хоста
                         String host = "192.168.4" + "." + j;
-                        //
+                        
+                        // возвращение объекта на основе необработанного IP-адреса.
                         InetAddress address = InetAddress.getByAddress(ip);
                         // объект 
-                        String output = address.toString().substring(1);
+                        //String output = address.toString().substring(1);
                         // условие цикла с заданной длительностью проверки доступа к объекту хоста
                         if (InetAddress.getByName(host).isReachable(2000)) {
                             // вывод сообщения
@@ -237,7 +239,8 @@ public class MainPanel extends JPanel {
                         //e.printStackTrace();
                     }
                 }
-            }).start();
+            }).start(); // запуск потока
+            
         }
     }
     // класс "компьютера" с инициализацией перменной и новой модели списка
