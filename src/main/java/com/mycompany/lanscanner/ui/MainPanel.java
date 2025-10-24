@@ -314,7 +314,7 @@ public class MainPanel extends JPanel {
                 try {
                     // получение возращенного значения doInBackground.
                     status = get();
-                    jLabel4.setText("Completed with status: " + status);
+                    jLabel4.setText("Completed with status: " + status + "%");
                 } catch (InterruptedException e) {
                     // в случии если поток перебит.
                 } catch (ExecutionException e) {
