@@ -67,6 +67,7 @@ public class MainPanel extends JPanel {
         jSpinner3 = new javax.swing.JSpinner();
         jLabel4 = new javax.swing.JLabel();
 
+        jList1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jList1.setModel(new javax.swing.AbstractListModel<String>() {
             String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
             public int getSize() { return strings.length; }
@@ -231,7 +232,7 @@ public class MainPanel extends JPanel {
                         // возвращение объекта на основе необработанного IP-адреса.
                         InetAddress address = InetAddress.getByAddress(ip);
                         // объект 
-                        String output = address.toString().substring(1);
+                        //String output = address.toString().substring(1);
                         // условие цикла с заданной длительностью проверки доступа к объекту хоста
                         if (InetAddress.getByName(host).isReachable(2000)) {
                             dlm.add(0, host); // добавление полученного элимента в список
@@ -242,11 +243,11 @@ public class MainPanel extends JPanel {
                             System.out.println("Not Reachable: " + host);
                         }
                     } catch (IOException e) {
+                        // трассировка стека ошибок
                         //e.printStackTrace();
                     }
                 }
             }).start(); // запуск потока 
-            
         }
     }
 
