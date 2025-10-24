@@ -17,10 +17,11 @@ public class StatusBar extends javax.swing.JPanel {
     public StatusBar() {
         initComponents();
     }
-    
-    public void setPG(int n){
+
+    // класс набор прогресса
+    public void setPG(int n) {
         jProgressBar1.setValue(n);
-        //jLabel1.setText(n);
+        //jLabel1.setText("Completed with status: " + status);
     }
 
     /**
@@ -34,8 +35,6 @@ public class StatusBar extends javax.swing.JPanel {
 
         jProgressBar1 = new javax.swing.JProgressBar();
         jLabel1 = new javax.swing.JLabel();
-
-        jProgressBar1.setMaximum(10);
 
         jLabel1.setText("Метка1");
 
